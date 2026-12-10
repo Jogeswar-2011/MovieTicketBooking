@@ -1,0 +1,173 @@
+
+.admin-profile-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: #090811;
+  color: #fff;
+}
+
+.admin-profile-header {
+  margin-bottom: 30px;
+}
+
+.admin-profile-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.admin-profile-header p {
+  color: #a09bad;
+  font-size: 14px;
+}
+
+.admin-profile-card {
+  max-width: 750px;
+  background: #100e1b;
+  border: 1px solid #292338;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.admin-profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 28px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #292338;
+}
+
+.admin-profile-avatar {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #7040df);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: white;
+}
+
+.admin-profile-banner h2 {
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+.admin-profile-banner span {
+  color: #a78bfa;
+  font-size: 13px;
+}
+
+.admin-profile-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.admin-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-profile-field label {
+  color: #c4bdd4;
+  font-size: 14px;
+}
+
+.admin-profile-field input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #393149;
+  outline: none;
+  background: #171323;
+  color: white;
+  font-size: 14px;
+}
+
+.admin-profile-field input:focus {
+  border-color: #8b5cf6;
+}
+
+.admin-profile-field input:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.admin-profile-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.admin-profile-actions button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.admin-profile-edit,
+.admin-profile-save {
+  background: #8b5cf6;
+  color: white;
+}
+
+.admin-profile-edit:hover,
+.admin-profile-save:hover {
+  background: #7040df;
+}
+
+.admin-profile-cancel {
+  background: #292338;
+  color: white;
+}
+
+.admin-profile-cancel:hover {
+  background: #3a324d;
+}
+
+.admin-profile-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-profile-success {
+  color: #4ade80;
+  margin-bottom: 20px;
+}
+
+.admin-profile-error {
+  color: #f87171;
+  margin-bottom: 20px;
+}
+
+.admin-profile-loading {
+  min-height: 100vh;
+  background: #090811;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 650px) {
+  .admin-profile-page {
+    padding: 20px;
+  }
+
+  .admin-profile-card {
+    padding: 20px;
+  }
+
+  .admin-profile-form {
+    grid-template-columns: 1fr;
+  }
+}

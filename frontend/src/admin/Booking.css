@@ -1,0 +1,121 @@
+
+/* =================================
+   ADMIN BOOKINGS PAGE
+================================= */
+
+.booking-page {
+  min-height: 100vh;
+  padding: 35px 5%;
+  background:
+    radial-gradient(circle at top left, rgba(139, 92, 246, 0.12), transparent 40%),
+    #090811;
+  color: #f5f3ff;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Header */
+
+.booking-header {
+  margin-bottom: 30px;
+}
+
+.booking-header h1 {
+  font-size: 30px;
+  color: #c4b5fd;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.booking-header p {
+  color: #aaa2bb;
+  font-size: 14px;
+}
+
+/* Table container */
+
+.booking-table-container {
+  background: linear-gradient(135deg, #191526, #100e1b);
+  border: 1px solid #352b48;
+  border-radius: 14px;
+  overflow-x: auto;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Table */
+
+.booking-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.booking-admin-table th,
+.booking-admin-table td {
+  padding: 18px;
+  text-align: left;
+  border-bottom: 1px solid #352b48;
+  font-size: 14px;
+}
+
+.booking-admin-table th {
+  color: #c4b5fd;
+  background: #211a30;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+}
+
+.booking-admin-table td {
+  color: #d8d0e8;
+}
+
+.booking-admin-table tbody tr {
+  transition: 0.2s;
+}
+
+.booking-admin-table tbody tr:hover {
+  background: #211a30;
+}
+
+.booking-admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Empty state */
+
+.no-bookings {
+  text-align: center !important;
+  color: #aaa2bb !important;
+  padding: 35px !important;
+}
+
+/* Loading and error */
+
+.booking-loading,
+.booking-error {
+  color: #f5f3ff;
+  padding: 30px;
+}
+
+.booking-error {
+  color: #ff8295;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .booking-page {
+    padding: 22px 15px;
+  }
+
+  .booking-header h1 {
+    font-size: 25px;
+  }
+
+  .booking-admin-table th,
+  .booking-admin-table td {
+    padding: 13px;
+    font-size: 12px;
+  }
+}
