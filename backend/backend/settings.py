@@ -29,7 +29,7 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = [
-    "movie-ticket-booking-pixk4p2e1-agentx6.vercel.app"
+    "https://movieticketbooking-4v37.onrender.com"
 ]
 
 # Application definition
@@ -63,7 +63,6 @@ MIDDLEWARE = [
 CORS_ALLOWED_ORIGINS = [
     "https://movie-ticket-booking-ashy-zeta.vercel.app",
 ]
-
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework.authentication.SessionAuthentication',
