@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Auth.css";
@@ -12,11 +13,15 @@ function Signin() {
     confirmPassword: ""
   });
 
+  const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
+
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -26,44 +31,53 @@ function Signin() {
       alert("Passwords do not match!");
       return;
     }
+
     try {
-        const data={
+      const data = {
         name: formData.name,
         email: formData.email,
         phno: formData.phone,
         password: formData.password
-    }
-    const response=await axios.post("https://movieticketbooking-4v37.onrender.com/api/register/",
+      };
+
+      const response = await axios.post(
+        `${API_URL}/register/`,
         data
-    );
-    if (response.status==201) {
+      );
+
+      if (response.status === 201) {
         alert("Registration successful!");
+
         setFormData({
-            name: "",
-            email: "",
-            phone: "",
-            password: "",
-            confirmPassword: ""
+          name: "",
+          email: "",
+          phone: "",
+          password: "",
+          confirmPassword: ""
         });
-    }
-    }catch (error) {
-    if (error.response) {
+      }
+
+    } catch (error) {
+      if (error.response) {
         console.log("Backend response:", error.response.data);
 
         const errors = error.response.data;
 
         Object.entries(errors).forEach(([field, messages]) => {
-            const message = Array.isArray(messages)
-                ? messages.join(", ")
-                : String(messages);
+          const message = Array.isArray(messages)
+            ? messages.join(", ")
+            : typeof messages === "object"
+              ? JSON.stringify(messages)
+              : String(messages);
 
-            alert(`${field}: ${message}`);
+          alert(`${field}: ${message}`);
         });
-    } else {
-        console.log(error);
-        alert("Network error");
+
+      } else {
+        console.error(error);
+        alert("Network error. Please try again.");
+      }
     }
-}
   };
 
   return (
@@ -72,6 +86,7 @@ function Signin() {
         <h1 className="auth-logo">FILMYGASM</h1>
 
         <h2>Create Account</h2>
+
         <p className="auth-subtitle">
           Sign up to book your favourite movies
         </p>
