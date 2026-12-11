@@ -48,13 +48,20 @@ function Signin() {
     }
     }catch (error) {
     if (error.response) {
+        console.log("Backend response:", error.response.data);
+
         const errors = error.response.data;
 
         Object.entries(errors).forEach(([field, messages]) => {
-            alert(`${field}: ${messages.join(", ")}`);
+            const message = Array.isArray(messages)
+                ? messages.join(", ")
+                : String(messages);
+
+            alert(`${field}: ${message}`);
         });
     } else {
-        alert("Something went wrong. Please try again.");
+        console.log(error);
+        alert("Network error");
     }
 }
   };
