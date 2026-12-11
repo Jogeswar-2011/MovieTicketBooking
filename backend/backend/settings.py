@@ -29,7 +29,9 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = [
-    "https://movieticketbooking-4v37.onrender.com"
+    "https://movieticketbooking-4v37.onrender.com",
+    "localhost",
+    "127.0.0.1"
 ]
 
 # Application definition
