@@ -29,7 +29,7 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = os.getenv("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = [
-    "movieticketbooking-4v37.onrender.com"
+    "movie-ticket-booking-pixk4p2e1-agentx6.vercel.app"
 ]
 
 # Application definition
@@ -61,7 +61,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 CORS_ALLOWED_ORIGINS = [
-    "https://movie-ticket-booking-39wx.vercel.app",
+    "https://movie-ticket-booking-ashy-zeta.vercel.app",
 ]
 
 REST_FRAMEWORK = {
