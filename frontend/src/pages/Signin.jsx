@@ -33,7 +33,7 @@ function Signin() {
         phno: formData.phone,
         password: formData.password
     }
-    const response=await axios.post("http://127.0.0.1:8000/api/register/",
+    const response=await axios.post("https://movieticketbooking-4v37.onrender.com/api/register/",
         data
     );
     if (response.status==201) {
